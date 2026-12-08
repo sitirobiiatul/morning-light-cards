@@ -25,6 +25,7 @@ CARDS = {
         "soundtrack": "A Walk — Tycho",
         "image": "images/first_dawn.jpg",
         "audio": "audio/first_dawn.mp3",
+        "crop_focus": (0.5, 0.85),
     },
     "Morning Sun": {
         "subtitle": "Kehangatan & Rasa Cukup",
@@ -38,6 +39,7 @@ CARDS = {
         "soundtrack": "Here Comes the Sun — The Beatles",
         "image": "images/morning_sun.jpg",
         "audio": "audio/morning_sun.mp3",
+        "crop_focus": (0.5, 0.5),
     },
     "Noon Light": {
         "subtitle": "Keberanian & Arah Jelas",
@@ -51,6 +53,7 @@ CARDS = {
         "soundtrack": "Thunder — Imaginee Dragons",
         "image": "images/noon_light.jpg",
         "audio": "audio/noon_light.mp3",
+        "crop_focus": (0.5, 0.5),
     },
     "Golden Hour": {
         "subtitle": "Apresiasi & Rasa Syukur",
@@ -64,6 +67,7 @@ CARDS = {
         "soundtrack": "Wish You Were Here — Pink Floyd",
         "image": "images/golden_hour.jpg",
         "audio": "audio/golden_hour.mp3",
+        "crop_focus": (0.5, 0.5),
     },
 }
 
@@ -328,7 +332,8 @@ def render_postcard_png(phase_name: str, data: dict) -> bytes:
 
     if os.path.exists(data["image"]):
         photo = Image.open(data["image"]).convert("RGB")
-        photo = ImageOps.fit(photo, (photo_w, photo_h), centering=(0.5, 0.5))
+        focus = data.get("crop_focus", (0.5, 0.5))
+        photo = ImageOps.fit(photo, (photo_w, photo_h), centering=focus)
         canvas.paste(photo, (photo_box[0], photo_box[1]))
     else:
         draw.rectangle(photo_box, fill=soft_amber)
