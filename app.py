@@ -44,7 +44,7 @@ CARDS = {
     "Noon Light": {
         "subtitle": "Keberanian & Arah Jelas",
         "message": (
-            "Kalau ada rencana, mimpi, atau langkah berani yang selama ini masih kamu "
+            "Kalo ada rencana, mimpi, atau langkah berani yang selama ini masih kamu "
             "simpan di kepala, semoga tahun depan jadi waktu di mana semuanya menemukan "
             "jalannya. Kamu punya kapasitas lebih besar dari yang sering kamu ragukan "
             "sendiri. Jangan takut ambil ruang dan melangkah penuh, cahayamu ngga perlu "
